@@ -82,6 +82,13 @@ class GoodreadsApiTest extends TestCase
         $this->assertArrayNotHasKey('x-api-key', $this->graphqlCalls[0]['headers']);
     }
 
+    public function test_api_docs_are_public_in_production(): void
+    {
+        $this->app->detectEnvironment(fn () => 'production');
+
+        $this->get('/docs/api')->assertOk();
+    }
+
     public function test_connecting_without_at_main_is_rejected(): void
     {
         Sanctum::actingAs(User::factory()->create());
