@@ -1,21 +1,21 @@
-import { Form, Head, router } from "@inertiajs/react";
-import { Check, Copy } from "lucide-react";
-import DashboardController from "@/actions/App/Http/Controllers/DashboardController";
-import InputError from "@/components/input-error";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Form, Head, router } from '@inertiajs/react';
+import { Check, Copy } from 'lucide-react';
+import DashboardController from '@/actions/App/Http/Controllers/DashboardController';
+import InputError from '@/components/input-error';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
     Card,
     CardContent,
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { useClipboard } from "@/hooks/use-clipboard";
-import { dashboard } from "@/routes";
+} from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { useClipboard } from '@/hooks/use-clipboard';
+import { dashboard } from '@/routes';
 
 type Token = {
     id: number;
@@ -40,11 +40,11 @@ type Props = {
 function formatDate(value: string | null): string {
     return value
         ? new Date(value).toLocaleDateString(undefined, {
-              month: "short",
-              day: "numeric",
-              year: "numeric",
+              month: 'short',
+              day: 'numeric',
+              year: 'numeric',
           })
-        : "Never";
+        : 'Never';
 }
 
 function CopyField({ label, value }: { label: string; value: string }) {
@@ -99,7 +99,7 @@ export default function Dashboard({
                         <CardDescription>
                             {goodreads.connected
                                 ? `Signed in as ${goodreads.name} (Goodreads #${goodreads.userId}), verified ${formatDate(goodreads.verifiedAt)}.`
-                                : "Connect your account to read shelves and change your shelves, ratings, and tags."}
+                                : 'Connect your account to read shelves and change your shelves, ratings, and tags.'}
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -114,8 +114,8 @@ export default function Dashboard({
                                     <div className="grid gap-2">
                                         <Label htmlFor="cookies">
                                             {goodreads.connected
-                                                ? "Replace cookies"
-                                                : "Cookie header"}
+                                                ? 'Replace cookies'
+                                                : 'Cookie header'}
                                         </Label>
                                         <Input
                                             id="cookies"
@@ -128,10 +128,10 @@ export default function Dashboard({
                                         <p className="text-xs text-muted-foreground">
                                             On goodreads.com, open DevTools, go
                                             to Network, reload, click the first
-                                            request, and copy the whole{" "}
+                                            request, and copy the whole{' '}
                                             <code>cookie</code> request header.
-                                            Betterreads keeps only{" "}
-                                            <code>at-main</code> and{" "}
+                                            Betterreads keeps only{' '}
+                                            <code>at-main</code> and{' '}
                                             <code>ubid-main</code>, encrypted.
                                         </p>
                                         <InputError message={errors.cookies} />
@@ -139,8 +139,8 @@ export default function Dashboard({
                                     <div className="flex gap-2">
                                         <Button disabled={processing}>
                                             {goodreads.connected
-                                                ? "Update"
-                                                : "Connect"}
+                                                ? 'Update'
+                                                : 'Connect'}
                                         </Button>
                                         {goodreads.connected && (
                                             <Button
@@ -169,8 +169,8 @@ export default function Dashboard({
                     <CardHeader>
                         <CardTitle>API tokens</CardTitle>
                         <CardDescription>
-                            Send a token as <code>Authorization: Bearer …</code>{" "}
-                            to the REST API or the MCP server.{" "}
+                            Send a token as <code>Authorization: Bearer …</code>{' '}
+                            to the REST API or the MCP server.{' '}
                             <a
                                 href={docsUrl}
                                 className="underline underline-offset-4"
@@ -233,9 +233,9 @@ export default function Dashboard({
                                                 {token.name}
                                             </p>
                                             <p className="text-xs text-muted-foreground">
-                                                Created{" "}
+                                                Created{' '}
                                                 {formatDate(token.created_at)} ·
-                                                Last used{" "}
+                                                Last used{' '}
                                                 {formatDate(token.last_used_at)}
                                             </p>
                                         </div>
@@ -281,7 +281,7 @@ export default function Dashboard({
 Dashboard.layout = {
     breadcrumbs: [
         {
-            title: "Dashboard",
+            title: 'Dashboard',
             href: dashboard(),
         },
     ],

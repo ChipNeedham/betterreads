@@ -106,5 +106,4 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'goodreads_verified_at' => null,
         ])->save();
     }
-
 }

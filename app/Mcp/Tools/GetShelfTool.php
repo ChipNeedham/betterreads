@@ -2,6 +2,7 @@
 
 namespace App\Mcp\Tools;
 
+use App\Models\User;
 use App\Services\Goodreads\GoodreadsException;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
@@ -30,6 +31,10 @@ class GetShelfTool extends Tool
             'page' => ['integer', 'min:1', 'max:500'],
         ]);
         $user = $request->user();
+
+        if (! $user instanceof User) {
+            return Response::error('Sign in with an API token first.');
+        }
 
         try {
             return Response::json($user->signedInGoodreads()->shelf(

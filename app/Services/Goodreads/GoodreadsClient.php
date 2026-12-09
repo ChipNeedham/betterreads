@@ -31,9 +31,9 @@ class GoodreadsClient
     /**
      * A client that sends one member's Goodreads session cookies.
      */
-    public function asUser(string $cookies): static
+    public function asUser(string $cookies): self
     {
-        return new static($cookies);
+        return new self($cookies);
     }
 
     /**
@@ -226,7 +226,7 @@ class GoodreadsClient
             'input' => ['id' => $this->bookUri($legacyBookId), 'tagsToApply' => $add, 'tagsToRemove' => $remove],
         ]);
 
-        return array_map(fn (array $tagging) => $tagging['tag']['name'], $data['tagBook']['taggings'] ?? []);
+        return array_values(array_map(fn (array $tagging) => $tagging['tag']['name'], $data['tagBook']['taggings'] ?? []));
     }
 
     /**
@@ -320,7 +320,7 @@ class GoodreadsClient
     {
         $script = $this->html($path)->getElementById('__NEXT_DATA__');
 
-        return json_decode($script?->textContent ?? 'null', true) ?? throw new GoodreadsException('Goodreads page not found.', 404);
+        return json_decode($script->textContent ?? 'null', true) ?? throw new GoodreadsException('Goodreads page not found.', 404);
     }
 
     /**
@@ -448,10 +448,8 @@ class GoodreadsClient
 
     private function date(?string $value): ?string
     {
-        if (! $value || ! strtotime($value)) {
-            return null;
-        }
+        $timestamp = $value ? strtotime($value) : false;
 
-        return date('Y-m-d', strtotime($value));
+        return $timestamp === false ? null : date('Y-m-d', $timestamp);
     }
 }
