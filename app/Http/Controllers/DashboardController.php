@@ -24,6 +24,7 @@ class DashboardController extends Controller
                 'name' => $user->goodreads_name,
                 'userId' => $user->goodreads_user_id,
                 'verifiedAt' => $user->goodreads_verified_at?->toIso8601String(),
+                'expired' => $user->goodreads_expired_at !== null,
             ],
             'tokens' => $user->tokens()->latest()->get(['id', 'name', 'last_used_at', 'created_at']),
             'newToken' => $request->session()->get('new_token'),

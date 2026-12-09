@@ -1,0 +1,17 @@
+{
+    "manifest_version": 3,
+    "name": "Betterreads Connect",
+    "version": "0.1.0",
+    "description": "Connects your Goodreads session to your Betterreads account in one click.",
+    "permissions": ["cookies", "storage"],
+    "host_permissions": ["https://www.goodreads.com/*"],
+    "optional_host_permissions": [
+        "https://*/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+    ],
+    "action": {
+        "default_title": "Betterreads Connect",
+        "default_popup": "popup.html"
+    }
+}

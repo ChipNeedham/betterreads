@@ -31,6 +31,7 @@ use Laravel\Sanctum\HasApiTokens;
  * @property int|null $goodreads_user_id
  * @property string|null $goodreads_name
  * @property Carbon|null $goodreads_verified_at
+ * @property Carbon|null $goodreads_expired_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
@@ -54,6 +55,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'two_factor_confirmed_at' => 'datetime',
             'goodreads_cookies' => 'encrypted',
             'goodreads_verified_at' => 'datetime',
+            'goodreads_expired_at' => 'datetime',
         ];
     }
 
@@ -94,7 +96,31 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'goodreads_user_id' => $viewer['legacy_id'],
             'goodreads_name' => $viewer['name'],
             'goodreads_verified_at' => now(),
+            'goodreads_expired_at' => null,
         ])->save();
+    }
+
+    /**
+     * Checks that the stored Goodreads session still signs in, and records the result.
+     * Returns false only when Goodreads rejects the session; other failures leave the state unchanged.
+     */
+    public function checkGoodreadsSession(): bool
+    {
+        try {
+            $this->signedInGoodreads()->viewer();
+        } catch (GoodreadsException $e) {
+            if ($e->getCode() === 401) {
+                $this->forceFill(['goodreads_expired_at' => $this->goodreads_expired_at ?? now()])->save();
+
+                return false;
+            }
+
+            throw $e;
+        }
+
+        $this->forceFill(['goodreads_verified_at' => now(), 'goodreads_expired_at' => null])->save();
+
+        return true;
     }
 
     public function disconnectGoodreads(): void
@@ -104,6 +130,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'goodreads_user_id' => null,
             'goodreads_name' => null,
             'goodreads_verified_at' => null,
+            'goodreads_expired_at' => null,
         ])->save();
     }
 }

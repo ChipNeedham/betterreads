@@ -30,6 +30,7 @@ type Props = {
         name: string | null;
         userId: number | null;
         verifiedAt: string | null;
+        expired: boolean;
     };
     tokens: Token[];
     newToken: string | null;
@@ -90,16 +91,22 @@ export default function Dashboard({
                     <CardHeader>
                         <div className="flex items-center justify-between gap-4">
                             <CardTitle>Goodreads account</CardTitle>
-                            {goodreads.connected ? (
+                            {goodreads.expired ? (
+                                <Badge variant="destructive">
+                                    Session expired
+                                </Badge>
+                            ) : goodreads.connected ? (
                                 <Badge>Connected</Badge>
                             ) : (
                                 <Badge variant="outline">Not connected</Badge>
                             )}
                         </div>
                         <CardDescription>
-                            {goodreads.connected
-                                ? `Signed in as ${goodreads.name} (Goodreads #${goodreads.userId}), verified ${formatDate(goodreads.verifiedAt)}.`
-                                : 'Connect your account to read shelves and change your shelves, ratings, and tags.'}
+                            {goodreads.expired
+                                ? `Goodreads no longer accepts the saved session for ${goodreads.name}. Reconnect with the Betterreads extension or a new cookie header.`
+                                : goodreads.connected
+                                  ? `Signed in as ${goodreads.name} (Goodreads #${goodreads.userId}), verified ${formatDate(goodreads.verifiedAt)}.`
+                                  : 'Connect your account to read shelves and change your shelves, ratings, and tags.'}
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -126,8 +133,10 @@ export default function Dashboard({
                                             required
                                         />
                                         <p className="text-xs text-muted-foreground">
-                                            On goodreads.com, open DevTools, go
-                                            to Network, reload, click the first
+                                            Easiest: click Connect in the
+                                            Betterreads Chrome extension. Or, on
+                                            goodreads.com, open DevTools, go to
+                                            Network, reload, click the first
                                             request, and copy the whole{' '}
                                             <code>cookie</code> request header.
                                             Betterreads keeps only{' '}

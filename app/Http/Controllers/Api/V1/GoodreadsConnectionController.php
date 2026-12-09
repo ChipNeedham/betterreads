@@ -20,6 +20,7 @@ class GoodreadsConnectionController extends Controller
             'goodreads_user_id' => $user->goodreads_user_id,
             'goodreads_name' => $user->goodreads_name,
             'verified_at' => $user->goodreads_verified_at,
+            'expired' => $user->goodreads_expired_at !== null,
         ]);
     }
 

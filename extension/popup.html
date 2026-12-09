@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            body {
+                font:
+                    13px system-ui,
+                    sans-serif;
+                width: 300px;
+                margin: 0;
+                padding: 14px;
+                color: #18181b;
+            }
+            h1 {
+                font-size: 15px;
+                margin: 0 0 4px;
+            }
+            p {
+                margin: 0 0 12px;
+                color: #71717a;
+            }
+            label {
+                display: block;
+                font-weight: 500;
+                margin: 8px 0 4px;
+            }
+            input {
+                box-sizing: border-box;
+                width: 100%;
+                padding: 6px 8px;
+                border: 1px solid #e4e4e7;
+                border-radius: 6px;
+                font: inherit;
+            }
+            button {
+                margin-top: 12px;
+                width: 100%;
+                padding: 8px;
+                border: 0;
+                border-radius: 6px;
+                background: #18181b;
+                color: #fff;
+                font: inherit;
+                font-weight: 500;
+                cursor: pointer;
+            }
+            button:disabled {
+                opacity: 0.5;
+            }
+            #status {
+                margin-top: 10px;
+            }
+            .ok {
+                color: #15803d;
+            }
+            .error {
+                color: #b91c1c;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Betterreads Connect</h1>
+        <p>Sign in to goodreads.com in this browser, then click Connect.</p>
+        <label for="server">Betterreads URL</label>
+        <input
+            id="server"
+            type="url"
+            placeholder="https://betterreads.example.com"
+        />
+        <label for="token">API token</label>
+        <input
+            id="token"
+            type="password"
+            placeholder="From your Betterreads dashboard"
+        />
+        <button id="connect">Connect Goodreads</button>
+        <div id="status" role="status"></div>
+        <script src="popup.js"></script>
+    </body>
+</html>
